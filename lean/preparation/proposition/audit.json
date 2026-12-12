@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At Lean index zero the term selects two, which is the prime p_1 specified in the frozen assumptions.",
+      "clause": "prime-enumeration",
+      "conclusion": "The term selects exactly the prime whose square root is subtracted from that of its immediate successor.",
+      "definitions": "Nat.nth enumerates the natural numbers satisfying Nat.Prime in increasing order, so the term at k denotes p_{k+1} in the paper.",
+      "dependencies": "Mathlib’s Nat.nth_strictMono and Nat.range_nth_of_infinite supply increasing order and full coverage when applied to Nat.infinite_setOfPred_prime.",
+      "hypotheses": "Primality is the enumeration predicate, and Euclid’s infinitude theorem ensures that every position exists.",
+      "nonvacuity": "Two and three are the first two primes, so the first required pair is present.",
+      "quantifiers": "For every natural number k, the Lean term selects the prime at position k of the zero-based enumeration.",
+      "scope_and_credit": "The indexing convention follows the definition of the prime sequence in Andrica’s paragraph immediately preceding Conjecture 1 on printed page 44.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first source index is n = 1, which corresponds to k = 0. A condition requiring a positive Lean index would drop the pair two and three.",
+      "clause": "all-positive-indices",
+      "conclusion": "Each positive paper index contributes one instance of the strict inequality, and every Lean instance corresponds to one such index.",
+      "definitions": "Under this substitution the two Lean positions k and k + 1 become the paper’s positions n and n + 1.",
+      "dependencies": "Mathlib’s Nat.nth enumerates all primes because the predicate Nat.Prime has infinitely many witnesses. The bijection of index domains uses addition by one on the natural numbers.",
+      "hypotheses": "The universal quantifier imposes the inequality at every Lean index k and carries the source restriction n ≥ 1 through the substitution.",
+      "nonvacuity": "The domain contains zero and all its successors, and a consecutive prime pair exists for every such index.",
+      "quantifiers": "The substitution n = k + 1 is a bijection from the natural numbers quantified by Lean to the positive integers quantified by the paper.",
+      "scope_and_credit": "The fixed Formal Conjectures file gives the universal statement in Andrica.andrica_conjecture and the eventual statement in Andrica.andrica_conjecture.large_n. The eventual statement quantifies over indices beyond some threshold. Establishing the universal statement from such a result additionally requires covering every index below that threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the first pair the difference is the square root of three minus the square root of two, which is less than one. A difference equal to one would fail the strict comparison.",
+      "clause": "strict-square-root-gap",
+      "conclusion": "The resulting real difference must be strictly less than one, as required by equation (1) on printed page 44.",
+      "definitions": "Each Nat.nth value is cast to the real numbers. Real.sqrt takes its nonnegative square root, and the square root of the earlier prime is subtracted from that of the later prime.",
+      "dependencies": "The target uses the real order and subtraction after applying Real.sqrt to primes cast into the reals. The Lean source corresponds to the formula in Andrica.andrica_conjecture at the fixed Formal Conjectures commit 9bc65daced6ad17f08f3fada894af359ce75c38b.",
+      "hypotheses": "The two arguments are positive primes in consecutive positions of the increasing enumeration, which makes both real square roots well-defined.",
+      "nonvacuity": "The pair two and three gives a real instance of the inequality, and the infinitude of primes supplies an instance at every later index.",
+      "quantifiers": "The strict inequality is inside the universal quantifier, so it must hold at each consecutive prime pair.",
+      "scope_and_credit": "Andrica credits Dan Grecu with the 1986 tests and program. Visser’s 2019 paper, Section 2, reports verification for all starting primes below two to the sixty-fourth power. Visser’s 2025 preprint, Sections 5.2 and 6, proves an analogue for Chebyshev function values and discusses the ordinary prime conjecture as open. Ferreira’s arXiv preprint 2307.08725v4 claims the bound for sufficiently large indices on page 24 and asks separately about all indices from two onward. For lambda equal to one half, the Mellin transform of the tau function in Proposition 2.18 has a double pole at zero. The transform equals one half times Gamma of z times the prime Dirichlet series at (z + 1)/2. The prime-square term of the zeta logarithmic derivative gives that prime series a simple pole at one half, where zeta itself is regular and nonzero. The gamma factor supplies the second pole. Analyticity of tau minus the reciprocal of its argument at zero would allow at most a simple Mellin pole there. The claimed eventual bound therefore has no supporting proof in that argument, and the saved references supply finite evidence and a related analogue.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3f02e09c1af339f345c7279732f1a7dde571c691e2f6b082a5ad993e42951656",
+  "repository": "lean4human/L4H-20261212-194927-2C98-AndricaConjecture",
+  "reviewer_operation": "site-review-A9Op5Xa0ypje2aQl-9913rTKDaGev6LvYUoAyuYOJeQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The journal scan at PDF page 46 opens Andrica’s article on printed page 44. The abstract and the paragraph before Conjecture 1 define alpha_n as the difference between the square roots of successive primes and start the sequence at n = 1. Conjecture 1 then gives the strict inequality alpha_n < 1 in equation (1) for every index in that sequence. The numerical tests on the same page cover a finite range. Theorems 1 and 2 concern asymptotic estimates and implications among conjectures. The frozen English and Chinese statements carry the same positive index range, prime ordering, and strict inequality. The Lean statement implements the entire range through zero-based indexing.",
+  "source_digest": "c7cce848716cf6105d6b13f6557cbbda6c4126a39dccb8fc81b303f607454cd8",
+  "target_id": "proposition"
+}
