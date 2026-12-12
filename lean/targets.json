@@ -31,8 +31,8 @@
         "locator": "Conjecture 1, equation (1), printed p. 44 (PDF p. 46). The preceding paragraph defines the square-root gap between successive primes.",
         "path": "README.md",
         "prior_credit": "Dorin Andrica stated the conjecture in 1986 and credits Dan Grecu with the original numerical tests. Matt Visser reports a larger finite verification range in his 2019 paper. Formal Conjectures records the universal statement and its eventual variant.",
-        "revision": "3e1b5ebc2e2e7dfbc745bd58e06cea16df777e5e",
-        "sha256": "e05def43f7ba8b29c55307d3c9ddce98ef74fab1d33bc9b7039dfe9e9c1eb429"
+        "revision": "c53b9a1cf6277967d6461b63b37dbe66d6731707",
+        "sha256": "c7cce848716cf6105d6b13f6557cbbda6c4126a39dccb8fc81b303f607454cd8"
       },
       "state": "preparing",
       "target_digest": "54e293b8a43717c1fe38ff27899b7e97692211527bf6a8f475935a5985e1a803"
