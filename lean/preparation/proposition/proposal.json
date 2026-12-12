@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p_n$ be the $n$th prime in increasing order, with $p_1=2$.",
+      "id": "prime-enumeration",
+      "lean_fragment": "Nat.nth Nat.Prime n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every integer $n\\ge 1$",
+      "id": "all-positive-indices",
+      "lean_fragment": "∀ n : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\sqrt{p_{n+1}}-\\sqrt{p_n}<1$",
+      "id": "strict-square-root-gap",
+      "lean_fragment": "Real.sqrt (↑(Nat.nth Nat.Prime (n + 1)) : ℝ) - Real.sqrt (↑(Nat.nth Nat.Prime n) : ℝ) < 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c53b9a1cf6277967d6461b63b37dbe66d6731707",
+  "reading": {
+    "en": {
+      "contribution": "The Lean formulation records the claim for every consecutive pair of primes, beginning with two and three. It states that the real square root of the later prime minus that of the earlier prime is strictly less than one.",
+      "credit": "Dorin Andrica stated the conjecture in his 1986 paper and credited Dan Grecu with the original numerical tests and program. Matt Visser reported finite verification for all starting primes below two to the sixty-fourth power in 2019.",
+      "motivation": "Bounding the square root gaps between successive primes would imply Legendre’s conjecture that a prime lies between every pair of consecutive positive integer squares.",
+      "statement": "Does $\\sqrt{p_{n+1}}-\\sqrt{p_n}<1$ hold for every integer $n\\ge 1$?",
+      "title": "Andrica’s Conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 目标从二和三这对素数开始，覆盖每一对相邻素数，要求后一项的实数平方根减去前一项的实数平方根严格小于一。",
+      "credit": "多林·安德里卡于一九八六年发表这一猜想，并在原文中感谢丹·格雷库编写程序和完成最初的数值检验。马特·维瑟于二零一九年报告了起始素数小于二的六十四次方时的有限验证。",
+      "motivation": "控制相邻素数的平方根之差可以推出勒让德猜想，即每对相邻正整数的平方之间都有一个素数。",
+      "statement": "对每个整数 $n\\ge 1$，是否都有 $\\sqrt{p_{n+1}}-\\sqrt{p_n}<1$？",
+      "title": "安德里卡猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-194927-2C98-AndricaConjecture",
+  "review_scope": {
+    "boundary_cases": "Lean index zero corresponds to source index one and gives the square root of three minus the square root of two. Lean index one corresponds to source index two and gives the square root of five minus the square root of three.",
+    "correspondence": {
+      "conclusion": "The difference between the real square roots of the later prime and its immediate predecessor is strictly less than one.",
+      "correspondence": "For every Lean index k, Nat.nth Nat.Prime k is p_{k+1} in the source and Nat.nth Nat.Prime (k + 1) is p_{k+2}. Substituting n = k + 1 gives the source inequality.",
+      "definitions": "The source denotes the primes in increasing order by p_n and defines its gap as the square root of p_{n+1} minus the square root of p_n.",
+      "hypotheses": "The paper takes every positive integer index in the increasing sequence of all primes.",
+      "reviewer": "site-review-A9Op5Xa0ypje2aQl-9913rTKDaGev6LvYUoAyuYOJeQ",
+      "scope": "The target covers Conjecture 1 for every positive index. Andrica’s Theorem 2 on printed page 47 treats the sufficiently large index consequence of Conjecture 2 separately.",
+      "source_statement": "On printed page 44 of Dorin Andrica’s 1986 paper, Conjecture 1 and equation (1) assert that the square root gap is strictly less than one for every index in the preceding definition, which begins at one."
+    },
+    "dependencies": "The target uses Mathlib’s Nat.Prime, Nat.nth, the natural number embedding into the real numbers, and Real.sqrt. The increasing enumeration is total on this predicate by the infinitude of primes.",
+    "domains": "The source indices are positive integers and the Lean indices are natural numbers starting at zero. Both prime values are embedded in the real numbers before taking square roots.",
+    "nonvacuity": "There are infinitely many prime numbers, so for every index the increasing enumeration contains both the indexed prime and its successor. The first pair consists of two and three.",
+    "preparer": "site-publication-c53b9a1cf6277967d6461b63b37dbe66d6731707",
+    "reviewer": "site-review-A9Op5Xa0ypje2aQl-9913rTKDaGev6LvYUoAyuYOJeQ",
+    "source_sha256": "c7cce848716cf6105d6b13f6557cbbda6c4126a39dccb8fc81b303f607454cd8",
+    "target_digest": "54e293b8a43717c1fe38ff27899b7e97692211527bf6a8f475935a5985e1a803"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dorin Andrica"
+    ],
+    "locator": "Conjecture 1, equation (1), printed p. 44 (PDF p. 46). The preceding paragraph defines the square-root gap between successive primes.",
+    "path": "README.md",
+    "prior_credit": "Dorin Andrica stated the conjecture in 1986 and credits Dan Grecu with the original numerical tests. Matt Visser reports a larger finite verification range in his 2019 paper. Formal Conjectures records the universal statement and its eventual variant.",
+    "revision": "c53b9a1cf6277967d6461b63b37dbe66d6731707",
+    "sha256": "c7cce848716cf6105d6b13f6557cbbda6c4126a39dccb8fc81b303f607454cd8"
+  },
+  "source_digest": "c7cce848716cf6105d6b13f6557cbbda6c4126a39dccb8fc81b303f607454cd8",
+  "sources": {
+    "README.md": {
+      "sha256": "c7cce848716cf6105d6b13f6557cbbda6c4126a39dccb8fc81b303f607454cd8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ n : ℕ, Real.sqrt (↑(Nat.nth Nat.Prime (n + 1)) : ℝ) - Real.sqrt (↑(Nat.nth Nat.Prime n) : ℝ) < 1\n)\n",
+    "state": "preparing",
+    "target_digest": "54e293b8a43717c1fe38ff27899b7e97692211527bf6a8f475935a5985e1a803"
+  },
+  "target_id": "proposition"
+}
