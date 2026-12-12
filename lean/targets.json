@@ -24,6 +24,30 @@
           "value": "固定目标要求每一对相邻素数都满足严格上界，包含二与三。证明须覆盖所有相邻素数，否证可给出一对反例。"
         }
       },
+      "review": {
+        "boundary_cases": "Lean index zero corresponds to source index one and gives the square root of three minus the square root of two. Lean index one corresponds to source index two and gives the square root of five minus the square root of three.",
+        "correspondence": {
+          "conclusion": "The difference between the real square roots of the later prime and its immediate predecessor is strictly less than one.",
+          "correspondence": "For every Lean index k, Nat.nth Nat.Prime k is p_{k+1} in the source and Nat.nth Nat.Prime (k + 1) is p_{k+2}. Substituting n = k + 1 gives the source inequality.",
+          "definitions": "The source denotes the primes in increasing order by p_n and defines its gap as the square root of p_{n+1} minus the square root of p_n.",
+          "hypotheses": "The paper takes every positive integer index in the increasing sequence of all primes.",
+          "reviewer": "site-review-A9Op5Xa0ypje2aQl-9913rTKDaGev6LvYUoAyuYOJeQ",
+          "scope": "The target covers Conjecture 1 for every positive index. Andrica’s Theorem 2 on printed page 47 treats the sufficiently large index consequence of Conjecture 2 separately.",
+          "source_statement": "On printed page 44 of Dorin Andrica’s 1986 paper, Conjecture 1 and equation (1) assert that the square root gap is strictly less than one for every index in the preceding definition, which begins at one."
+        },
+        "dependencies": "The target uses Mathlib’s Nat.Prime, Nat.nth, the natural number embedding into the real numbers, and Real.sqrt. The increasing enumeration is total on this predicate by the infinitude of primes.",
+        "domains": "The source indices are positive integers and the Lean indices are natural numbers starting at zero. Both prime values are embedded in the real numbers before taking square roots.",
+        "evidence": {
+          "audit_sha256": "096468748293df36f9bdfc4085f6d01de8eac2d12d0c84eb0500c6f0b50727e2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3f02e09c1af339f345c7279732f1a7dde571c691e2f6b082a5ad993e42951656"
+        },
+        "nonvacuity": "There are infinitely many prime numbers, so for every index the increasing enumeration contains both the indexed prime and its successor. The first pair consists of two and three.",
+        "preparer": "site-publication-c53b9a1cf6277967d6461b63b37dbe66d6731707",
+        "reviewer": "site-review-A9Op5Xa0ypje2aQl-9913rTKDaGev6LvYUoAyuYOJeQ",
+        "source_sha256": "c7cce848716cf6105d6b13f6557cbbda6c4126a39dccb8fc81b303f607454cd8",
+        "target_digest": "54e293b8a43717c1fe38ff27899b7e97692211527bf6a8f475935a5985e1a803"
+      },
       "source": {
         "authors": [
           "Dorin Andrica"
@@ -34,7 +58,7 @@
         "revision": "c53b9a1cf6277967d6461b63b37dbe66d6731707",
         "sha256": "c7cce848716cf6105d6b13f6557cbbda6c4126a39dccb8fc81b303f607454cd8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "54e293b8a43717c1fe38ff27899b7e97692211527bf6a8f475935a5985e1a803"
     }
   }
